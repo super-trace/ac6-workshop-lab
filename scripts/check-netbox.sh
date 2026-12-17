@@ -5,7 +5,7 @@
 # right, is the attendee's call and is not checked.
 set -euo pipefail
 
-url="${NETBOX_URL:-http://localhost:8000}"
+url="${NETBOX_URL:-http://localhost:8080}"
 token="nbt_ac6workshop0.ac6workshopnetboxapitoken000000000000000"
 failed=0
 fail() { printf '\033[1;31m!! %s\033[0m\n' "$*" >&2; failed=1; }

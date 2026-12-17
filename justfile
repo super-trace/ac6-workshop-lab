@@ -55,7 +55,7 @@ lab-up:
     @printf '    {{bold}}sonic{{reset}}  {{sonic}}SONiC{{reset}}           blank: Ethernet0 and Ethernet4 unconfigured\n\n'
     @printf '    Links: nokia ethernet-1/1 <-> sonic Ethernet0 (BGP)\n'
     @printf '           nokia ethernet-1/2 <-> sonic Ethernet4 (layer 2 trunk)\n'
-    @printf '    NetBox: port 8000; GitHub MCP: http://localhost:8002/mcp/readonly\n'
+    @printf '    NetBox: port 8080; GitHub MCP: http://localhost:8002/mcp/readonly\n'
     @printf '\n{{note}}Expected warnings: containerlab may print these WARN lines for nokia.\n'
     @printf 'They are harmless; ignore them.{{reset}}\n'
     @printf '    {{yellow}}WARN{{reset}} Unable to open /etc/hosts file for srl node nokia: ...\n'
@@ -145,7 +145,7 @@ check-netbox:
     @./scripts/check-netbox.sh
 
 
-# start NetBox on port 8000, seeded with nokia, and the GitHub MCP proxy (lab-up does this too)
+# start NetBox on port 8080, seeded with nokia, and the GitHub MCP proxy (lab-up does this too)
 [group('netbox')]
 netbox-up:
     @./scripts/banner.sh intro "just netbox-up" \

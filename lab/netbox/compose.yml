@@ -20,16 +20,16 @@ services:
     environment:
       # Origins NetBox accepts a login form from (space-separated). The
       # Codespaces relay rewrites the browser's Origin header to
-      # http://localhost:8000, so trust that as well as the forwarded URL
+      # http://localhost:8080, so trust that as well as the forwarded URL
       # that scripts/netbox-up.sh sets.
-      CSRF_TRUSTED_ORIGINS: ${NETBOX_ORIGIN:-http://localhost:8000} http://localhost:8000
+      CSRF_TRUSTED_ORIGINS: ${NETBOX_ORIGIN:-http://localhost:8080} http://localhost:8080
       # initdb/'s dump already has the admin user and token, so skip the
       # startup step (a whole Django start) that creates them.
       # scripts/netbox-snapshot.sh sets this to false to create them.
       SKIP_SUPERUSER: ${NETBOX_SKIP_SUPERUSER:-true}
     user: "netbox:root"
     ports:
-      - "8000:8080"
+      - "8080:8080"
     healthcheck:
       test: /opt/netbox/health.sh
       # Generous for a start without initdb/'s dump, which runs every

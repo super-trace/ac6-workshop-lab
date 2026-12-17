@@ -43,7 +43,7 @@ While it starts, here's the lab you'll work with:
               │ documents nokia (drift included); sonic isn't in it yet
   ┌───────────┴─────────────────────────────────────────────────────────────┐
   │ netbox                              source of truth                     │
-  │ NetBox 4.7 · UI and API on :8000                                        │
+  │ NetBox 4.7 · UI and API on :8080                                        │
   └─────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -655,7 +655,7 @@ Look at **Devices → nokia**, and keep the tab open to watch it change.
 <summary>Lost the NetBox tab?</summary>
 
 Use the **Open NetBox** address `just lab-verify` printed. Or, in the
-Codespace's **Ports** tab, hover over port **8000 (NetBox)** and click the
+Codespace's **Ports** tab, hover over port **8080 (NetBox)** and click the
 globe icon (**Open in Browser**).
 
 </details>
@@ -665,7 +665,7 @@ Then connect `stcli` to NetBox:
 **In `stcli`:**
 
 ```
-/netbox connect http://localhost:8000
+/netbox connect http://localhost:8080
 ```
 
 When it asks for the API token, paste the lab's token:
@@ -812,8 +812,8 @@ manufacturer, device type and platform, and a `switch` role.
 <summary>Facilitator reference: NetBox</summary>
 
 - **API token:** `Authorization: Bearer nbt_ac6workshop0.ac6workshopnetboxapitoken000000000000000`.
-- **Share it:** `just lab-up` makes port 8000 public when the Codespace
-  allows it. Otherwise, in the Ports tab, right-click port 8000 and pick
+- **Share it:** `just lab-up` makes port 8080 public when the Codespace
+  allows it. Otherwise, in the Ports tab, right-click port 8080 and pick
   **Port Visibility → Public**. Anyone with the URL can then log in with the
   lab login, so keep it to this disposable lab.
 - **Without the devices:** `just netbox-up` starts NetBox and the GitHub

@@ -3,7 +3,7 @@
 # seed NetBox with nokia as documented (scripts/netbox-seed.sh, once: what
 # attendees change is kept until `just netbox-down` or `just lab-reset-netbox`),
 # and print how to reach both. In a
-# Codespace, also make port 8000 (NetBox) public so anyone with the URL can
+# Codespace, also make port 8080 (NetBox) public so anyone with the URL can
 # open it; the GitHub MCP proxy listens on localhost only. Safe to re-run.
 #
 # A first start loads lab/netbox/initdb/'s already-migrated database, so it
@@ -28,9 +28,9 @@ bold=$'\033[1m'
 reset=$'\033[0m'
 
 if [ "${CODESPACES:-}" = "true" ] && [ -n "${CODESPACE_NAME:-}" ]; then
-    url="https://${CODESPACE_NAME}-8000.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}"
+    url="https://${CODESPACE_NAME}-8080.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}"
 else
-    url="http://localhost:8000"
+    url="http://localhost:8080"
 fi
 # NetBox rejects a login form posted from an origin it doesn't trust.
 export NETBOX_ORIGIN="$url"
@@ -58,11 +58,11 @@ fi
 # --wait returns once NetBox answers its health check.
 docker compose up -d --remove-orphans --wait --wait-timeout 900
 
-NETBOX_URL=http://localhost:8000 ../../scripts/netbox-seed.sh
+NETBOX_URL=http://localhost:8080 ../../scripts/netbox-seed.sh
 
 public=""
 if [ "${CODESPACES:-}" = "true" ] && [ -n "${CODESPACE_NAME:-}" ]; then
-    if gh codespace ports visibility 8000:public -c "$CODESPACE_NAME" >/dev/null 2>&1; then
+    if gh codespace ports visibility 8080:public -c "$CODESPACE_NAME" >/dev/null 2>&1; then
         public=yes
     fi
 fi
@@ -78,9 +78,9 @@ printf '\n    NetBox documents nokia: the source of truth for Scenario 3.\n'
 printf '    %sjust lab-reset-netbox%s puts it back as seeded.\n' "$green" "$reset"
 if [ "${CODESPACES:-}" = "true" ]; then
     if [ -n "$public" ]; then
-        printf '\n    %sPort 8000 is public: anyone with the URL can open NetBox.%s\n' "$green" "$reset"
+        printf '\n    %sPort 8080 is public: anyone with the URL can open NetBox.%s\n' "$green" "$reset"
     else
-        printf '\n    %sTo let others open it:%s Ports tab, right-click port 8000 (NetBox),\n' "$yellow" "$reset"
+        printf '\n    %sTo let others open it:%s Ports tab, right-click port 8080 (NetBox),\n' "$yellow" "$reset"
         printf '    Port Visibility, Public.\n'
     fi
 fi
