@@ -77,7 +77,7 @@ all commands with `just --list`.
 
 ## NetBox
 
-`just lab-up` starts NetBox at http://localhost:8000 (login
+`just lab-up` starts NetBox at http://localhost:8080 (login
 `oldprotocol:newbrain`), seeded with nokia for Scenario 3. Its API token is
 `nbt_ac6workshop0.ac6workshopnetboxapitoken000000000000000` (send it as
 `Authorization: Bearer <token>`). `just netbox-up` starts
@@ -95,5 +95,5 @@ just cleanup-ssh
 ```
 
 Do not run a Codespace port-forwarding tunnel while the local lab is
-running: both use SSH ports 2401–2402 (and NetBox's 8000) on your
+running: both use SSH ports 2401–2402 (and NetBox's 8080) on your
 computer.

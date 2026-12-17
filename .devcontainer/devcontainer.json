@@ -15,9 +15,9 @@
 		"memory": "16gb"
 	},
 	"privileged": true,
-	"forwardPorts": [2401, 2402, 8000],
+	"forwardPorts": [2401, 2402, 8080],
 	"portsAttributes": {
-		"8000": { "label": "NetBox", "onAutoForward": "silent" },
+		"8080": { "label": "NetBox", "onAutoForward": "silent" },
 		"2401": { "label": "nokia SSH" },
 		"2402": { "label": "sonic SSH" }
 	},

@@ -12,7 +12,7 @@
 # curl only: the Codespace host has neither jq nor python3.
 set -euo pipefail
 
-url="${NETBOX_URL:-http://localhost:8000}"
+url="${NETBOX_URL:-http://localhost:8080}"
 token="nbt_ac6workshop0.ac6workshopnetboxapitoken000000000000000"
 
 # api METHOD PATH [JSON]: prints the response body; fails on a non-2xx status.

@@ -68,15 +68,15 @@ for node in nokia sonic; do
 done
 
 echo
-heading "NetBox (expect the API to answer on port 8000 and to document nokia)"
+heading "NetBox (expect the API to answer on port 8080 and to document nokia)"
 netbox_token="nbt_ac6workshop0.ac6workshopnetboxapitoken000000000000000"
 out="$(curl -s --max-time 10 -H "Authorization: Bearer ${netbox_token}" \
-    http://localhost:8000/api/status/ || true)"
+    http://localhost:8080/api/status/ || true)"
 version="$(sed -nE 's/.*"netbox-version": *"([^"]+)".*/\1/p' <<<"$out")"
 if [ -z "$version" ]; then
-    fail "NetBox not answering on http://localhost:8000 — run 'just netbox-up'"
+    fail "NetBox not answering on http://localhost:8080 — run 'just netbox-up'"
 elif curl -s --max-time 10 -H "Authorization: Bearer ${netbox_token}" \
-    "http://localhost:8000/api/dcim/devices/?name=nokia&brief=1" | grep -q '"count":1'; then
+    "http://localhost:8080/api/dcim/devices/?name=nokia&brief=1" | grep -q '"count":1'; then
     echo "   NetBox ${version}: ok, nokia documented"
 else
     fail "NetBox ${version} answers but does not document nokia — run 'just lab-reset-netbox'"
@@ -111,9 +111,9 @@ fi
 # The README's Scenario 3 points here: a Codespace's forwarded URL can't be
 # linked from the README, so print it where attendees can click it.
 if [ "${CODESPACES:-}" = "true" ] && [ -n "${CODESPACE_NAME:-}" ]; then
-    netbox_url="https://${CODESPACE_NAME}-8000.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}"
+    netbox_url="https://${CODESPACE_NAME}-8080.${GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN}"
 else
-    netbox_url="http://localhost:8000"
+    netbox_url="http://localhost:8080"
 fi
 echo
 echo "   Open NetBox: ${netbox_url}  (log in as oldprotocol / newbrain)"
